@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "footbol"
+version = "2.0.0"
+description = "Soccerway match analysis with incremental cache updates"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+footbol = "footbol.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["footbol*"]
