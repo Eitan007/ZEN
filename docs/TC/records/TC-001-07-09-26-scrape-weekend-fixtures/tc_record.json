@@ -1,0 +1,133 @@
+{
+  "tc_id": "TC-001-07-09-26-scrape-weekend-fixtures",
+  "parent_tc": null,
+  "title": "Scrape weekend fixtures",
+  "status": "deployed",
+  "priority": "medium",
+  "created": "2026-07-09T03:44:22+00:00",
+  "updated": "2026-07-09T04:20:00+00:00",
+  "created_by": "Claude",
+  "project": "ZEN",
+  "description": {
+    "summary": "Execute the scraping pipeline to gather data for the upcoming weekend fixtures.",
+    "motivation": "Ensure we have the latest fixture data for analysis.",
+    "scope": "feature",
+    "detailed_design": null,
+    "breaking_changes": [],
+    "dependencies": []
+  },
+  "files_affected": [],
+  "revision_history": [
+    {
+      "revision_id": "R1",
+      "timestamp": "2026-07-09T03:44:22+00:00",
+      "author": "Claude",
+      "summary": "TC record created",
+      "field_changes": [
+        {
+          "field": "status",
+          "action": "set",
+          "new_value": "planned",
+          "reason": "initial creation"
+        }
+      ]
+    },
+    {
+      "revision_id": "R2",
+      "timestamp": "2026-07-09T04:05:31+00:00",
+      "author": "Claude",
+      "summary": "status: planned -> in_progress",
+      "field_changes": [
+        {
+          "field": "status",
+          "action": "changed",
+          "old_value": "planned",
+          "new_value": "in_progress",
+          "reason": "Starting work"
+        }
+      ]
+    },
+    {
+      "revision_id": "R3",
+      "timestamp": "2026-07-09T04:05:36+00:00",
+      "author": "Claude",
+      "summary": "status: in_progress -> implemented",
+      "field_changes": [
+        {
+          "field": "status",
+          "action": "changed",
+          "old_value": "in_progress",
+          "new_value": "implemented",
+          "reason": "Completed scraping"
+        }
+      ]
+    },
+    {
+      "revision_id": "R4",
+      "timestamp": "2026-07-09T04:19:59+00:00",
+      "author": "Claude",
+      "summary": "status: implemented -> tested",
+      "field_changes": [
+        {
+          "field": "status",
+          "action": "changed",
+          "old_value": "implemented",
+          "new_value": "tested",
+          "reason": "Generated CSV files"
+        }
+      ]
+    },
+    {
+      "revision_id": "R5",
+      "timestamp": "2026-07-09T04:20:00+00:00",
+      "author": "Claude",
+      "summary": "status: tested -> deployed",
+      "field_changes": [
+        {
+          "field": "status",
+          "action": "changed",
+          "old_value": "tested",
+          "new_value": "deployed",
+          "reason": "Successfully scraped fixtures for 2026/07/11 and 2026/07/12"
+        }
+      ]
+    }
+  ],
+  "sub_tcs": [],
+  "test_cases": [],
+  "approval": {
+    "approved": false,
+    "approved_by": null,
+    "approved_date": null,
+    "approval_notes": "",
+    "test_coverage_status": "none"
+  },
+  "session_context": {
+    "current_session": {
+      "session_id": "session-1783568662-62736",
+      "platform": "claude_code",
+      "model": "unknown",
+      "started": "2026-07-09T03:44:22+00:00",
+      "last_active": "2026-07-09T04:20:00+00:00"
+    },
+    "handoff": {
+      "progress_summary": "",
+      "next_steps": [],
+      "blockers": [],
+      "key_context": [],
+      "files_in_progress": [],
+      "decisions_made": []
+    },
+    "session_history": []
+  },
+  "tags": [],
+  "related_tcs": [],
+  "notes": "",
+  "metadata": {
+    "project": "ZEN",
+    "created_by": "Claude",
+    "last_modified_by": "Claude",
+    "last_modified": "2026-07-09T04:20:00+00:00",
+    "estimated_effort": null
+  }
+}

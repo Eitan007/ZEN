@@ -1,0 +1,63 @@
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# Python caches, environments, and reports
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+build/
+dist/
+*.egg-info/
+
+# Secrets and local credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local databases, private fixtures, and job output
+footbol/data/
+footbol/private-data/
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+footbol/Match Analysis *.csv
+*.log
+
+# Node.js and Next.js output
+node_modules/
+.next/
+.vercel/
+out/
+*.tsbuildinfo
+
+# Generated dashboard/history exports
+footbol/web/public/data/*.json
+!footbol/web/public/data/.gitkeep
+footbol/web/out/data/*.json
+!footbol/web/out/data/.gitkeep
+web/public/data/*.json
+!web/public/data/.gitkeep
+web/out/data/*.json
+!web/out/data/.gitkeep
+
+# Generated legacy site output and nested repository metadata
+footbol/site/dist/
+footbol/site/.git/

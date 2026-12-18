@@ -1,0 +1,10 @@
+{
+  "contactEmail": "",
+  "donationsEnabled": false,
+  "donationUrl": "",
+  "donation": {
+    "bankName": "",
+    "accountNumber": "",
+    "accountHolder": ""
+  }
+}

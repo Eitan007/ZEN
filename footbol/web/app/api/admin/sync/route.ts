@@ -1,0 +1,47 @@
+import { put } from "@vercel/blob";
+import { NextResponse } from "next/server";
+
+export const dynamic = "force-dynamic";
+
+const ALLOWED_FILES = new Set(["dashboard.json", "site.json", "backtest.json"]);
+
+function blobKey(file: string): string {
+  const prefix = (process.env.ZEN_DATA_PREFIX || "zen-data").replace(/^\/+|\/+$/g, "");
+  return `${prefix}/${file}`;
+}
+
+export async function POST(request: Request) {
+  const expected = process.env.FOOTBOL_SYNC_TOKEN;
+  const supplied = request.headers.get("authorization")?.replace(/^Bearer\s+/i, "");
+  if (!expected || supplied !== expected) {
+    return NextResponse.json({ error: "Not authorised." }, { status: 401 });
+  }
+
+  try {
+    const raw = await request.text();
+    if (raw.length > 12_000_000) {
+      return NextResponse.json({ error: "Payload is too large." }, { status: 413 });
+    }
+    const body = JSON.parse(raw) as { files?: Record<string, unknown> };
+    if (!body.files || typeof body.files !== "object" || Array.isArray(body.files)) {
+      return NextResponse.json({ error: "The files object is required." }, { status: 400 });
+    }
+
+    const uploaded: string[] = [];
+    for (const [file, document] of Object.entries(body.files)) {
+      if (!ALLOWED_FILES.has(file)) {
+        return NextResponse.json({ error: `File is not allowed: ${file}.` }, { status: 400 });
+      }
+      const value = JSON.stringify(document);
+      await put(blobKey(file), value, {
+        access: "public",
+        addRandomSuffix: false,
+        contentType: "application/json",
+      });
+      uploaded.push(file);
+    }
+    return NextResponse.json({ ok: true, files: uploaded });
+  } catch {
+    return NextResponse.json({ error: "The data could not be saved." }, { status: 400 });
+  }
+}

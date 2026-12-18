@@ -1,0 +1,114 @@
+{
+  "competitions": {
+    "supported": [
+      "England - Premier League",
+      "England - Championship",
+      "Spain - Primera División",
+      "Spain - Segunda División",
+      "Italy - Serie A",
+      "Italy - Serie B",
+      "Germany - Bundesliga",
+      "Germany - 2. Bundesliga",
+      "France - Ligue 1",
+      "France - Ligue 2",
+      "Brazil - Serie A",
+      "Brazil - Serie B",
+      "Argentina - Primera División",
+      "Argentina - Primera Nacional",
+      "Chile - Primera División",
+      "Chile - Primera B",
+      "England - FA Cup",
+      "Spain - Copa del Rey",
+      "Italy - Coppa Italia",
+      "Germany - DFB-Pokal",
+      "France - Coupe de France",
+      "Brazil - Copa do Brasil",
+      "Argentina - Copa Argentina",
+      "Chile - Copa Chile"
+    ]
+  },
+  "odds": {
+    "provider": "sportybet",
+    "url": "",
+    "regions": "eu",
+    "sports": [
+      "soccer_epl",
+      "soccer_efl_champ",
+      "soccer_spain_la_liga",
+      "soccer_italy_serie_a",
+      "soccer_germany_bundesliga",
+      "soccer_france_ligue_one",
+      "soccer_argentina_primera_division",
+      "soccer_brazil_campeonato",
+      "soccer_chile_campeonato"
+    ],
+    "bookmaker": ""
+  },
+  "prediction": {
+    "threshold": 80,
+    "goals_market_line": 0.5,
+    "home_handicap_line": 2.0,
+    "model_version": "private-v2"
+  },
+  "slip": {
+    "minimum_combined_odds": 1.18,
+    "candidate_pool": 20,
+    "maximum_legs": 8,
+    "maximum_combined_odds": 4,
+    "default_mode": "balanced",
+    "balanced_target_odds": 1.28,
+    "balanced_target_legs": 3,
+    "balanced_leg_penalty": 0.08
+  },
+  "rollover": {
+    "currency": "EUR",
+    "base_stake": 100,
+    "starting_reserve": 1000,
+    "max_streak_slips": 4
+  },
+  "publish": {
+    "static_data_dir": "web/public/data",
+    "static_output_data_dir": "web/out/data"
+  },
+  "backtest": {
+    "source_file": "private-data/2025-26-completed-fixtures.json",
+    "label": "Historical record",
+    "generic_odds": {
+      "home_win_odds": 1.2,
+      "home_win_draw_odds": 1.08,
+      "home_handicap_odds": 1.05,
+      "goals_odds": 1.08,
+      "continuation_mode": "balanced"
+    },
+    "api_football": {
+      "base_url": "https://v3.football.api-sports.io",
+      "season": "2025",
+      "league_ids": {
+        "England - Premier League": 39,
+        "England - Championship": 40,
+        "England - FA Cup": 45,
+        "Spain - Primera División": 140,
+        "Spain - Segunda División": 141,
+        "Spain - Copa del Rey": 143,
+        "Italy - Serie A": 135,
+        "Italy - Serie B": 136,
+        "Italy - Coppa Italia": 137,
+        "Germany - Bundesliga": 78,
+        "Germany - 2. Bundesliga": 79,
+        "Germany - DFB-Pokal": 81,
+        "France - Ligue 1": 61,
+        "France - Ligue 2": 62,
+        "France - Coupe de France": 66,
+        "Brazil - Serie A": 71,
+        "Brazil - Serie B": 72,
+        "Brazil - Copa do Brasil": 73,
+        "Argentina - Primera División": 128,
+        "Argentina - Primera Nacional": 129,
+        "Argentina - Copa Argentina": 130,
+        "Chile - Primera División": 265,
+        "Chile - Primera B": 267,
+        "Chile - Copa Chile": 268
+      }
+    }
+  }
+}

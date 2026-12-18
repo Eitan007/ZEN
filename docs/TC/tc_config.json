@@ -1,0 +1,16 @@
+{
+  "project_name": "ZEN",
+  "tc_root": "docs/TC",
+  "created": "2026-07-09T03:29:25+00:00",
+  "auto_track": true,
+  "default_author": "Claude",
+  "categories": [
+    "feature",
+    "bugfix",
+    "refactor",
+    "infrastructure",
+    "documentation",
+    "hotfix",
+    "enhancement"
+  ]
+}

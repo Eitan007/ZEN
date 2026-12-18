@@ -1,0 +1,15 @@
+{
+  "season": "2025-26",
+  "provenance": {},
+  "sources": [
+    { "competition": "England - Premier League", "file": "results/england-premier-league.csv", "url": "" },
+    { "competition": "England - Championship", "file": "results/england-championship.csv", "url": "" },
+    { "competition": "Spain - Primera División", "file": "results/spain-primera-division.csv", "url": "" },
+    { "competition": "Italy - Serie A", "file": "results/italy-serie-a.csv", "url": "" },
+    { "competition": "Germany - Bundesliga", "file": "results/germany-bundesliga.csv", "url": "" },
+    { "competition": "France - Ligue 1", "file": "results/france-ligue-1.csv", "url": "" },
+    { "competition": "Brazil - Serie A", "file": "results/brazil-serie-a.csv", "url": "" },
+    { "competition": "Argentina - Primera División", "file": "results/argentina-primera-division.csv", "url": "" },
+    { "competition": "Chile - Primera División", "file": "results/chile-primera-division.csv", "url": "" }
+  ]
+}

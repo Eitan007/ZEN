@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from footbol.browser import fetch_html_headless
+from footbol.browser import fetch_html_direct
 from footbol.constants import MAX_HISTORY_ROWS
 from footbol.html_parse import parse_team_completed_results
 from footbol.models import FixtureStatus, GameRow, ScrapedFixture
@@ -23,16 +23,23 @@ def prepend_unique_rows(
     history[:] = merged[:max_rows]
 
 
-def fetch_recent_team_results(team_url: str, max_rows: int) -> list[GameRow]:
-    html = fetch_html_headless(team_url, 8000)
-    return parse_team_completed_results(html, max_rows)
+def fetch_recent_team_results(
+    team_url: str, max_rows: int, competition: str = ""
+) -> list[GameRow]:
+    html = fetch_html_direct(team_url)
+    return parse_team_completed_results(html, max_rows, competition)
 
 
 def refresh_team_history_incremental(
-    team_url: str, history: list[GameRow], max_rows: int
+    team_url: str, history: list[GameRow], max_rows: int, competition: str = ""
 ) -> None:
-    fresh = fetch_recent_team_results(team_url, max_rows)
-    prepend_unique_rows(history, fresh, max_rows)
+    """Replace a team's small completed-results snapshot from the source.
+
+    Form is recalculated from current source rows. It is not a growing event
+    archive, so a job that was off for days cannot duplicate old results.
+    """
+    fresh = fetch_recent_team_results(team_url, max_rows, competition)
+    history[:] = fresh[:max_rows]
 
 
 def trim_h2h_to_last_two(h2h_rows: list[GameRow]) -> None:
@@ -48,13 +55,14 @@ def apply_finished_match_to_histories(
         away=result.away,
         score=result.score,
         goal_diff=result.goal_diff if result.goal_diff is not None else 0,
+        date=fixture.match_day,
     )
-    away_diff = -result.goal_diff if result.goal_diff is not None else None
     away_view = GameRow(
         home=result.home,
         away=result.away,
         score=result.score,
-        goal_diff=away_diff,
+        goal_diff=result.goal_diff,
+        date=fixture.match_day,
     )
 
     prepend_unique_rows(fixture.home_history, [home_view], MAX_HISTORY_ROWS)

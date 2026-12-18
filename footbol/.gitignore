@@ -1,7 +1,11 @@
 build/
-data/
+/data/
+/private-data/
 __pycache__/
-*.pyc
+*.py[cod]
+.pytest_cache/
 .venv/
+.env
 *.egg-info/
 dist/
+Match Analysis *.csv

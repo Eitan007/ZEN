@@ -36,7 +36,7 @@ def _write_rows(handle, section: str, rows: list[GameRow]) -> None:
         gd = "" if row.goal_diff is None else str(row.goal_diff)
         handle.write(
             f"{_escape_field(row.home)}|{_escape_field(row.away)}|"
-            f"{_escape_field(row.score)}|{gd}\n"
+            f"{_escape_field(row.score)}|{gd}|{_escape_field(row.date)}\n"
         )
 
 
@@ -47,7 +47,13 @@ def _parse_row_line(line: str) -> GameRow | None:
     if len(parts) < 3:
         return None
     gd = int(parts[3]) if len(parts) > 3 and parts[3] else None
-    return GameRow(home=parts[0], away=parts[1], score=parts[2], goal_diff=gd)
+    return GameRow(
+        home=parts[0],
+        away=parts[1],
+        score=parts[2],
+        goal_diff=gd,
+        date=parts[4] if len(parts) > 4 else "",
+    )
 
 
 def load_global_state(data_dir: str = DEFAULT_DATA_DIR) -> GlobalState:
@@ -61,8 +67,12 @@ def load_global_state(data_dir: str = DEFAULT_DATA_DIR) -> GlobalState:
         key, value = line.split("=", 1)
         if key == "last_update":
             state.last_update_epoch = int(value)
+        elif key == "last_successful_daily_job_date":
+            state.last_successful_daily_job_date = value
         elif key == "csv_path":
             state.csv_path = value
+        elif key == "match_day":
+            state.match_day = value
     return state
 
 
@@ -71,7 +81,10 @@ def save_global_state(data_dir: str, state: GlobalState) -> None:
     root.mkdir(parents=True, exist_ok=True)
     path = root / "global.state"
     path.write_text(
-        f"last_update={state.last_update_epoch}\ncsv_path={state.csv_path}\n",
+        f"last_update={state.last_update_epoch}\n"
+        f"last_successful_daily_job_date={state.last_successful_daily_job_date}\n"
+        f"csv_path={state.csv_path}\n"
+        f"match_day={state.match_day}\n",
         encoding="utf-8",
     )
 
@@ -85,9 +98,12 @@ def save_fixture_cache(data_dir: str, fixture: ScrapedFixture) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8") as handle:
         handle.write(f"fixture_url={_escape_field(fixture.fixture_url)}\n")
+        handle.write(f"fixture_id={_escape_field(fixture.fixture_id)}\n")
         handle.write(f"match_day={fixture.match_day}\n")
         handle.write(f"home_team_url={_escape_field(fixture.home_team_url)}\n")
         handle.write(f"away_team_url={_escape_field(fixture.away_team_url)}\n")
+        handle.write(f"home_team_id={_escape_field(fixture.home_team_id)}\n")
+        handle.write(f"away_team_id={_escape_field(fixture.away_team_id)}\n")
         handle.write(f"home_name={_escape_field(fixture.home_name)}\n")
         handle.write(f"away_name={_escape_field(fixture.away_name)}\n")
         handle.write(f"comp={_escape_field(fixture.comp)}\n")
@@ -146,12 +162,18 @@ def load_fixture_cache_file(path: Path) -> ScrapedFixture:
             value = _unescape_field(value)
             if key == "fixture_url":
                 fixture.fixture_url = value
+            elif key == "fixture_id":
+                fixture.fixture_id = value
             elif key == "match_day":
                 fixture.match_day = value
             elif key == "home_team_url":
                 fixture.home_team_url = value
             elif key == "away_team_url":
                 fixture.away_team_url = value
+            elif key == "home_team_id":
+                fixture.home_team_id = value
+            elif key == "away_team_id":
+                fixture.away_team_id = value
             elif key == "home_name":
                 fixture.home_name = value
             elif key == "away_name":
