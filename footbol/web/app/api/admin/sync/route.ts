@@ -44,6 +44,7 @@ export async function POST(request: Request) {
         // files through /api/data/[file], so the Blob URLs do not need to be public.
         access: "private",
         addRandomSuffix: false,
+        allowOverwrite: true,
         contentType: "application/json",
       });
       uploaded.push(file);
