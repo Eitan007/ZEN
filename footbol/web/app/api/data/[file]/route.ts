@@ -1,6 +1,6 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
-import { head } from "@vercel/blob";
+import { get } from "@vercel/blob";
 import { NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";
@@ -29,9 +29,14 @@ export async function GET(
   try {
     let document: unknown;
     if (process.env.BLOB_READ_WRITE_TOKEN) {
-      const blob = await head(blobKey(file));
-      const response = await fetch(blob.url, { cache: "no-store" });
-      if (!response.ok) throw new Error(`Blob read failed with ${response.status}.`);
+      // The store is private. Use the Blob SDK so it sends the read token.
+      // Fetching blob.url directly does not authenticate a private Blob.
+      const blob = await get(blobKey(file), {
+        access: "private",
+        useCache: false,
+      });
+      if (!blob) throw new Error("Blob file was not found.");
+      const response = new Response(blob.stream);
       document = await response.json();
     } else {
       document = await localDocument(file);
