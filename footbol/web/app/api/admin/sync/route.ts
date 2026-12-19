@@ -40,7 +40,9 @@ export async function POST(request: Request) {
       }
       const value = JSON.stringify(document);
       await put(blobKey(file), value, {
-        access: "public",
+        // The connected Vercel Blob store is private. The site reads these
+        // files through /api/data/[file], so the Blob URLs do not need to be public.
+        access: "private",
         addRandomSuffix: false,
         contentType: "application/json",
       });
