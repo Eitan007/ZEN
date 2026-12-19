@@ -16,6 +16,12 @@ export async function POST(request: Request) {
   if (!expected || supplied !== expected) {
     return NextResponse.json({ error: "Not authorised." }, { status: 401 });
   }
+  if (!process.env.BLOB_READ_WRITE_TOKEN) {
+    return NextResponse.json(
+      { error: "Vercel Blob is not connected to this deployment." },
+      { status: 503 },
+    );
+  }
 
   try {
     const raw = await request.text();
@@ -41,7 +47,11 @@ export async function POST(request: Request) {
       uploaded.push(file);
     }
     return NextResponse.json({ ok: true, files: uploaded });
-  } catch {
-    return NextResponse.json({ error: "The data could not be saved." }, { status: 400 });
+  } catch (error) {
+    console.error("Vercel Blob publish failed", error);
+    return NextResponse.json(
+      { error: "Vercel Blob could not save the data." },
+      { status: 503 },
+    );
   }
 }

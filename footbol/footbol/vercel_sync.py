@@ -49,11 +49,24 @@ def sync_public_data(data_dir: str | None = None) -> dict[str, object]:
     )
     try:
         with urlopen(request, timeout=45) as response:
-            body = json.loads(response.read().decode("utf-8"))
+            raw_response = response.read().decode("utf-8", errors="replace")
+            try:
+                body = json.loads(raw_response)
+            except json.JSONDecodeError:
+                body = {"message": raw_response[:500]}
             if response.status < 200 or response.status >= 300:
-                raise RuntimeError(f"Vercel sync failed with HTTP {response.status}.")
+                detail = body.get("error") or body.get("message") if isinstance(body, dict) else ""
+                suffix = f": {detail}" if detail else "."
+                raise RuntimeError(f"Vercel sync failed with HTTP {response.status}{suffix}")
     except HTTPError as error:
-        raise RuntimeError(f"Vercel sync failed with HTTP {error.code}.") from error
+        raw_response = error.read().decode("utf-8", errors="replace")
+        try:
+            body = json.loads(raw_response)
+        except json.JSONDecodeError:
+            body = {"message": raw_response[:500]}
+        detail = body.get("error") or body.get("message") if isinstance(body, dict) else ""
+        suffix = f": {detail}" if detail else "."
+        raise RuntimeError(f"Vercel sync failed with HTTP {error.code}{suffix}") from error
     except URLError as error:
         raise RuntimeError("Vercel sync could not reach the website.") from error
     return {"enabled": True, "files": list(files), "response": body}
